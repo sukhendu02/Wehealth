@@ -2,7 +2,7 @@ import express, { Router } from "express";
 import cors from "cors";
 
 import authRoute from "./src/modules/auth/routes/auth.route.js"
-
+import { requestId, notFoundHandler, errorHandler } from "./src/middleware/errorHandler.js";
 
 const app = express();
 
@@ -35,6 +35,7 @@ app.get("/health", (req, res) => {
 });
 
 
-
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;
